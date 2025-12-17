@@ -1,0 +1,347 @@
+Say "Hello, World!" With Python
+  print("Hello, World!")
+Python If-Else
+  n=int(input())
+if n%2!=0:
+    print("Weird")
+elif n%2==0 and  n in range(2,5):
+    print("Not Weird")
+elif n%2==0 and  n in range(6,21):
+    print("Weird")
+elif n%2==0 and  n>20:
+    print("Not Weird")
+-----------------------
+Arithmetic Operators
+
+ a = int(input())
+b = int(input())
+print(a+b)
+print(a-b) 
+print(a*b)
+--------------------------
+Python: Division
+
+a=int(input())
+b=int(input())
+print(a//b)
+print(a/b)
+
+-----------------------
+Loops
+n=int(input())
+i=0
+for i in range(0,n):
+        print(i*i)
+--------------------------
+Finding the percentage
+n=int(input())
+my_list=[]
+for i in range(n):
+    x=input().split()
+    my_list.append(x)
+num=str(input())
+for i in range(n):
+    if my_list[i][0]==num:
+        z=(float(my_list[i][1])+float(my_list[i][2])+float(my_list[i][3]))/3
+        print(f"{z:.2f}")
+    
+=--------------------------------------------------
+Lists
+n=int(input())
+my_list=[]
+for i in range(n):
+     command=input().split()
+     if command[0]=='insert':
+        my_list.insert(int(command[1]),int(command[2]))
+     elif command[0]=='print':
+        print(my_list)
+     elif command[0]=='remove':
+        if int(command[1]) in my_list:
+            my_list.remove(int(command[1]))
+     elif command[0]=='append':
+       my_list.append(int(command[1]))
+     elif command[0]=='sort':
+        my_list.sort()
+     elif command[0]=='pop':
+        my_list.pop()
+     elif command[0]=='reverse':
+        my_list.reverse()
+    
+    
+    =============================================
+sWAP cASE
+def swap_case(s):
+    r = ""
+    for i in s:
+        if i.isupper():
+            i.lower()
+            r+=i.lower()
+        elif i.islower():
+            r+=i.upper()
+        else:
+            r+=i
+    
+    return r
+
+       
+if __name__ == '__main__':
+    s = input()
+    result = swap_case(s)
+    print(result)
+------------------------------------------
+String Split and Join
+
+def split_and_join(line):
+    z=line.split()
+    new='-'.join (z)
+    return new 
+
+if __name__ == '__main__':
+    line = input()
+    result = split_and_join(line)
+    print(result)
+
+---------------------------------------
+#
+# Complete the 'print_full_name' function below.
+#
+# The function is expected to return a STRING.
+# The function accepts following parameters:
+#  1. STRING first
+#  2. STRING last
+#
+
+def print_full_name(first, last):
+    print('Hello '+first_name+" "+last_name+'! You just delved into python.')
+
+if __name__ == '__main__':
+    first_name = input()
+    last_name = input()
+    print_full_name(first_name, last_name)
+-------------------------------------
+Mutations
+def mutate_string(string, position, character):
+    return string[:position]+character+string[position+1:]
+
+if __name__ == '__main__':
+    s = input()
+    i, c = input().split()
+    s_new = mutate_string(s, int(i), c)
+    print(s_new)
+--------------------------------------------
+Find a string
+def count_substring(string, sub_string):
+    x=len(sub_string)
+    z=0
+    for i in range(len(string)):
+        if string[i:x+i]==sub_string:
+            z+=1
+    return z
+if __name__ == '__main__':
+    string = input().strip()
+    sub_string = input().strip()
+    
+    count = count_substring(string, sub_string)
+    print(count)
+------------------------------------------
+String Validators
+s = input()
+
+print(any(c.isalnum() for c in s))
+print(any(c.isalpha() for c in s))
+print(any(c.isdigit() for c in s))
+print(any(c.islower() for c in s))
+print(any(c.isupper() for c in s))
+
+----------------------------------------
+Text Alignment
+thickness = int(input())
+c = 'H'
+
+for i in range(thickness):
+    line = (c*i).rjust(thickness-1) + c + (c*i).ljust(thickness-1)
+    print(line.rstrip())
+
+for i in range(thickness + 1):
+    line = (c*thickness).center(thickness*2) + (c*thickness).center(thickness*6)
+    print(line.rstrip())
+
+for i in range((thickness + 1) // 2):
+    line = (c*thickness*5).center(thickness*6)
+    print(line.rstrip())
+
+for i in range(thickness + 1):
+    line = (c*thickness).center(thickness*2) + (c*thickness).center(thickness*6)
+    print(line.rstrip())
+
+for i in range(thickness):
+    line = ((c*(thickness-i-1)).rjust(thickness) + c + (c*(thickness-i-1)).ljust(thickness)).rjust(thickness*6)
+    print(line.rstrip())
+------------------------------------------------------
+Text Wrap
+
+def wrap(string, max_width):
+    return textwrap.fill(string,max_width)
+        
+----------------------------------------
+String Formatting
+def print_formatted(number):
+    width = len(bin(number)) - 2
+    for i in range(1, number + 1):
+        deci = str(i).rjust(width)
+        octa = oct(i)[2:].rjust(width)
+        hexa = hex(i)[2:].upper().rjust(width)
+        bina = bin(i)[2:].rjust(width)
+        print(deci, octa, hexa, bina)
+--------------------------------------------
+Capitalize!
+#!/bin/python3
+
+import math
+import os
+import random
+import re
+import sys
+def solve(s):
+  return s.title()
+            
+    
+if __name__ == '__main__':
+    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+
+    s = input()
+
+    result = solve(s)
+
+    fptr.write(result + '\n')
+
+    fptr.close()
+----------------------------------------
+Polar Coordinates
+import cmath
+
+x = complex(input())
+print(abs(x))          
+print(cmath.phase(x))  
+-----------------------------------------
+Mod Divmod
+a=int(input())
+b=int(input())
+print(int(a/b))
+print(a%b)
+print((int(a/b),a%b))
+------------------------------------
+Power - Mod Power
+import math
+a=int(input())
+b=int(input())
+m=int(input())
+print(pow(a,b))
+x=int(a)
+y=int(b)
+print(pow(a,b,m))
+
+-----------------------------------------
+itertools.product()
+from itertools import product
+
+A = list(map(int, input().split()))
+B = list(map(int, input().split()))
+
+result = product(A, B)
+
+print(' '.join(str(x) for x in result))
+-----------------------------------------------
+itertools.permutations()
+from itertools import permutations
+
+s, r = input().split()
+r = int(r)
+
+for p in sorted(permutations(s, r)):
+    print(''.join(p))
+-----------------------------------------------
+collections.Counter()
+from collections import Counter
+
+n = int(input())  
+shoe_sizes = list(map(int, input().split()))
+customers = int(input())
+stock = Counter(shoe_sizes)
+
+total_money = 0
+
+for _ in range(customers):
+    size, price = map(int, input().split())
+    if stock[size] > 0:   
+        total_money += price
+        stock[size] -= 1  
+
+print(total_money)
+-----------------------------------------
+Calendar Module
+import calendar
+n=input().split()
+m,d,y=map(int,n)
+print(calendar.day_name[calendar.weekday(y, m, d)].upper())
+-----------------------------------------------------------
+Exceptions
+t = int(input())
+for _ in range(t):
+    a, b = input().split()
+    try:
+        print(int(a) // int(b))
+    except ZeroDivisionError as e:
+        print("Error Code:", e)
+    except ValueError as e:
+        print("Error Code:", e)
+-------------------------------------------------
+Validating Email Addresses With a Filter
+import re
+def fun(s):
+    pattern = r'^[\w-]+@[A-Za-z0-9]+\.[A-Za-z]{1,3}$'
+    return re.match(pattern, s) is not None
+
+def filter_mail(emails):
+    return sorted(filter(fun, emails))
+==================================================
+Re.split()
+regex_pattern = r"[,.]"    
+
+import re
+print("\n".join(re.split(regex_pattern, input())))
+---------------------------------------------------------------
+Validating Email Addresses With a Filter
+import re
+def fun(s):
+    pattern = r'^[\w-]+@[A-Za-z0-9]+\.[A-Za-z]{1,3}$'
+    return re.match(pattern, s) is not None
+
+def filter_mail(emails):
+    return sorted(filter(fun, emails))
+----------------------------------------------------------
+Validating phone numbers
+
+n=int(input())
+my_list=[]
+vaild=['7','8','9']
+for i in range(n):
+    x=input().strip()
+    my_list.append(x)
+for i in range(n):
+    if len(my_list[i])==10 and my_list[i].isdigit() and my_list[i][0]in vaild:
+        print('YES')
+    else:
+        print('NO')
+        
+---------------------------------------------------------------
+Standardize Mobile Number Using Decorators
+def wrapper(f):
+    def fun(l):
+        formatted = [] 
+        for number in l:
+            number = number[-10:]
+            formatted.append("+91 " + number[:5] + " " + number[5:])
+        return f(formatted)
+    return fun
+  
